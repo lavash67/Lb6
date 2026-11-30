@@ -1,0 +1,105 @@
+#include <iostream> 
+
+#include <iomanip> 
+
+#include <ctime> 
+
+using namespace std; 
+
+int main() { 
+
+    int n; 
+
+    cout << "Введіть кількість елементів масиву (n): "; 
+
+    cin >> n; 
+
+    if (n <= 0) { 
+
+        cout << "Помилка: розмір масиву має бути більше 0." << endl; 
+
+        return 1; 
+
+    } 
+
+    int a[100];  
+
+    int b[100];  
+
+    srand(time(0));  
+
+    for (int i = 0; i < n; i++) { 
+
+        a[i] = rand() % 100 - 50;  
+
+    } 
+
+    cout << "Згенерований масив А:\n"; 
+
+    for (int i = 0; i < n; i++) { 
+
+        cout << setw(5) << a[i]; 
+
+    } 
+
+    cout << endl; 
+
+    int count_a = 0; 
+
+    int min_a = a[0]; 
+
+    for (int i = 0; i < n; i++) { 
+
+        if (a[i] % 6 == 0) count_a++; 
+
+        if (a[i] < min_a) min_a = a[i]; 
+
+    } 
+
+    cout << "Кількість елементів, кратних 6 (у масиві А): " << count_a << endl; 
+
+    cout << "Мінімальний елемент (у масиві А): " << min_a << endl; 
+
+// б 
+
+    cout << "Введення вручну ---" << endl; 
+
+    for (int i = 0; i < n; i++) { 
+
+        cout << "b[" << i + 1 << "]="; 
+
+        cin >> b[i]; 
+
+    } 
+
+    cout << "\nВведений вами масив Б:\n"; 
+
+    for (int i = 0; i < n; i++) { 
+
+        cout << setw(5) << b[i]; 
+
+    } 
+
+    cout << endl; 
+
+    int count_b = 0; 
+
+    int min_b = b[0]; 
+
+    for (int i = 0; i < n; i++) { 
+
+        if (b[i] % 6 == 0) count_b++;  //lab6 hhh
+
+        if (b[i] < min_b) min_b = b[i]; 
+
+    } 
+
+    cout << "Кількість елементів, кратних 6 (у масиві Б): " << count_b << endl; 
+
+    cout << "Мінімальний елемент (у масиві Б): " << min_b << endl; 
+
+    system("pause"); 
+
+    return 0; 
+
+} 
